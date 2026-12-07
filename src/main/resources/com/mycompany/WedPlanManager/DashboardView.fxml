@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefWidth="1000" prefHeight="650"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.mycompany.wedplanmanager.DashboardController">
+
+    <fx:define>
+        <ToggleGroup fx:id="tgJenisPaket"/>
+    </fx:define>
+
+    <top>
+        <HBox spacing="12" alignment="CENTER_LEFT" style="-fx-background-color: #2B3A42;">
+            <padding><Insets top="12" right="20" bottom="12" left="20"/></padding>
+            <Label fx:id="lblJudulApp" text="WEDPLAN MANAGER - FORM &amp; DASHBOARD"
+                   style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Ubah Status Judul" onAction="#handleUbahStatusDialog"/>
+            <Button text="Simpan (.dat)" onAction="#handleSimpanData"/>
+            <Button text="Logout" onAction="#handleLogout"/>
+        </HBox>
+    </top>
+
+    <center>
+        <HBox spacing="18">
+            <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+
+            <VBox spacing="6" prefWidth="400">
+                <Label text="Form Tambah Paket Pernikahan"
+                       style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+
+                <HBox spacing="10">
+                    <RadioButton fx:id="rbIndoor" text="Indoor" selected="true"
+                                 toggleGroup="$tgJenisPaket" onAction="#handlePilihJenis"/>
+                    <RadioButton fx:id="rbOutdoor" text="Outdoor"
+                                 toggleGroup="$tgJenisPaket" onAction="#handlePilihJenis"/>
+                    <RadioButton fx:id="rbSemiOutdoor" text="Semi Outdoor"
+                                 toggleGroup="$tgJenisPaket" onAction="#handlePilihJenis"/>
+                </HBox>
+
+                <Label text="Nama Paket:"/>
+                <TextField fx:id="tfNamaPaket" promptText="Minimal 3 karakter (cth: Royal Ballroom)"/>
+                <Label fx:id="lblErrNama" style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"/>
+
+                <Label text="Kode Paket (Format: IND001 / OUT001 / SEM001):"/>
+                <TextField fx:id="tfKodePaket" promptText="Contoh: IND003"/>
+                <Label fx:id="lblErrKode" style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"/>
+
+                <Label text="Harga Dasar (Rp):"/>
+                <TextField fx:id="tfHargaDasar" promptText="Angka > 0 (tekan Enter untuk simpan)"
+                           onKeyPressed="#handleEnterSimpan"/>
+                <Label fx:id="lblErrHarga" style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"/>
+
+                <Label text="Kategori Acara:"/>
+                <ComboBox fx:id="cbKategori" promptText="Pilih Kategori Acara" prefWidth="260"/>
+                <Label fx:id="lblErrKategori" style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"/>
+
+                <Label text="Tanggal Acara:"/>
+                <DatePicker fx:id="dpTanggalAcara" prefWidth="260"/>
+
+                <Label fx:id="lblAtribut1" text="Kapasitas Gedung (orang):"/>
+                <TextField fx:id="tfAtribut1" promptText="Contoh: 500"/>
+
+                <Label fx:id="lblAtribut2" text="Jumlah AC (unit):"/>
+                <TextField fx:id="tfAtribut2" promptText="Contoh: 20"/>
+                <Label fx:id="lblErrKhusus" style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"/>
+
+                <Label text="Catatan / Fasilitas Tambahan:"/>
+                <TextArea fx:id="taCatatan" prefRowCount="2" wrapText="true"/>
+
+                <CheckBox fx:id="chkSiapPesan" text="Paket siap dipesan" selected="true"/>
+
+                <HBox spacing="10">
+                    <Button fx:id="btnSimpanPaket" text="Simpan Paket" onAction="#handleAksiForm"/>
+                    <Button fx:id="btnResetForm" text="Reset" onAction="#handleAksiForm"/>
+                </HBox>
+            </VBox>
+
+            <VBox spacing="10" HBox.hgrow="ALWAYS">
+                <Label text="Daftar Paket (Klik ganda = Detail | Filter Harga = ChoiceDialog)"
+                       style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+                <TextField fx:id="tfCari" promptText="Ketik nama atau kode paket untuk live search..."
+                           onKeyReleased="#handleLiveCari"/>
+                <ListView fx:id="lvPaket" VBox.vgrow="ALWAYS" onMouseClicked="#handleKlikList"/>
+                <HBox spacing="10">
+                    <Button text="Filter Harga Maks (Dialog)" onAction="#handleFilterHargaDialog"/>
+                    <Button text="Hapus Terpilih" onAction="#handleHapusPaket"/>
+                </HBox>
+            </VBox>
+        </HBox>
+    </center>
+
+    <bottom>
+        <HBox spacing="15" alignment="CENTER_LEFT" style="-fx-background-color: #e5e7eb;">
+            <padding><Insets top="8" right="15" bottom="8" left="15"/></padding>
+            <Label fx:id="lblStatus" text="Siap digunakan."/>
+        </HBox>
+    </bottom>
+</BorderPane>
